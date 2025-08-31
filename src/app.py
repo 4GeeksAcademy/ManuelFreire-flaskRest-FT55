@@ -112,13 +112,13 @@ def add_favorite_planet(planet_id):
     data = request.get_json() or {}
 
     if not user_id:
-        return jsonify({"error": "Missing user_id"}), 400
+        return jsonify({"error": "Falta el ID de usuario"}), 400
 
     user = Users.query.get(user_id)
     planet = Planets.query.get(planet_id)
 
     if not user or not planet:
-        return jsonify({"error": "User or planet not found"}), 404
+        return jsonify({"error": "Usuario o planeta no encontrado"}), 404
 
     fav = FavoritePlanets(user_id=user_id, planet_id=planet_id, reason=data.get("reason", ""), rating=data.get("rating", 5))
     db.session.add(fav)
@@ -132,13 +132,13 @@ def add_favorite_people(people_id):
     data = request.get_json() or {}
 
     if not user_id:
-        return jsonify({"error": "Missing user_id"}), 400
+        return jsonify({"error": "Falta el ID de usuario"}), 400
 
     user = Users.query.get(user_id)
     person = Peoples.query.get(people_id)
 
     if not user or not person:
-        return jsonify({"error": "User or character not found"}), 404
+        return jsonify({"error": "Usuario o personaje no encontrado"}), 404
 
     fav = FavoritePeoples(user_id=user_id, people_id=people_id, reason=data.get("reason", ""), rating=data.get("rating", 5))
     db.session.add(fav)
@@ -153,30 +153,30 @@ def delete_favorite_planet(planet_id):
     user_id = request.args.get("user_id", type=int)
 
     if not user_id:
-        return jsonify({"error": "Missing user_id"}), 400
+        return jsonify({"error": "Falta el ID de usuario"}), 400
 
     fav = FavoritePlanets.query.filter_by(user_id=user_id, planet_id=planet_id).first()
     if not fav:
-        return jsonify({"error": "Favorite not found"}), 404
+        return jsonify({"error": "Favorito no encontrado"}), 404
 
     db.session.delete(fav)
     db.session.commit()
-    return jsonify({"message": "Favorite planet deleted"}), 200
+    return jsonify({"message": "Planeta favorito eliminado"}), 200
 
 @app.route('/favorite/people/<int:people_id>', methods=['DELETE'])
 def delete_favorite_people(people_id):
     user_id = request.args.get("user_id", type=int)
 
     if not user_id:
-        return jsonify({"error": "Missing user_id"}), 400
+        return jsonify({"error": "Falta el ID de usuario"}), 400
 
     fav = FavoritePeoples.query.filter_by(user_id=user_id, people_id=people_id).first()
     if not fav:
-        return jsonify({"error": "Favorite not found"}), 404
+        return jsonify({"error": "Favorito no encontrado"}), 404
 
     db.session.delete(fav)
     db.session.commit()
-    return jsonify({"message": "Favorite character deleted"}), 200
+    return jsonify({"message": "Persona favorito eliminada"}), 200
 
 ############################################################# END API #############################################################
 
