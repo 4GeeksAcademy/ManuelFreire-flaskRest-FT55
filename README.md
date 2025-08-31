@@ -1,5 +1,21 @@
 <a href="https://www.breatheco.de"><img height="280" align="right" src="https://github.com/4GeeksAcademy/flask-rest-hello/blob/main/docs/assets/badge.png?raw=true"></a>
 
+# Se realiza lo indicado en el ejercicio, dejo mas abajo la forma de validar los favoritos de los usuarios
+
+URL_FAVORITO DE USUARIOS:  https://laughing-space-lamp-x5p77rwgjp76c67wq-3000.app.github.dev/users/favorites?user_id=1 
+
+Donde "user_id", se indica el usuario que se desea ver
+
+La forma de rgistrar en postman es usando la siguiente URL:
+
+https://laughing-space-lamp-x5p77rwgjp76c67wq-3000.app.github.dev/favorite/people/3?user_id=1
+
+https://laughing-space-lamp-x5p77rwgjp76c67wq-3000.app.github.dev/favorite/planet/3?user_id=1
+
+Donde el numero "3" representa el registro del personaje o el planeta y "user_id" el id del usuario que tendra como favorito dicho personaje o planeta
+
+##
+
 # Flask Boilerplate for Junior Developers
 
 Create flask API's in minutes, [📹 watch the video tutorial](https://youtu.be/ORxQ-K3BzQA).
